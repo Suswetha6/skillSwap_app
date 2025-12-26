@@ -1,43 +1,133 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# Learn more: https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+########################
+# Node / JavaScript
+########################
 
 # dependencies
 node_modules/
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# yarn/pnpm plug'n'play
+.pnp/
+.pnp.cjs
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+# local lock/cache from some package managers
+/.parcel-cache
+
+# debug / logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+*.log.*
+
+########################
+# Expo / React Native
+########################
+
+# Expo debug and generated files
+.expo/
+.expo-shared/
+expo-env.d.ts
+web-build/
 
 # Metro
 .metro-health-check*
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+########################
+# Build outputs
+########################
+
+dist/
+build/
+out/
+web-build/
+public/build/
+/.next/
+/.turbo/
+
+########################
+# Coverage / test reports
+########################
+
+coverage/
+.nyc_output/
+coverage-final.json
+lcov-report/
+*.lcov
+
+########################
+# TypeScript
+########################
+
+*.tsbuildinfo
+
+########################
+# OS & editor files
+########################
 
 # macOS
 .DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.iml
+
+########################
+# Environment / secrets
+########################
+
+# dotenv files (local environment variables) — ignore all env files, but keep example
+.env
+.env.*
+!.env.example
+
+# explicitly ignore server env if present
+/server/.env
+
+# private keys, certs
 *.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.mobileprovision
 
-# local env files
-.env*.local
+########################
+# Native / mobile
+########################
 
-# typescript
-*.tsbuildinfo
+# Generated native folders (may be committed if intentionally ejected)
+/ios/
+/android/
+
+########################
+# Misc caches & temporary
+########################
+
+.cache/
+.expo-cache/
+/.serverless/
+/.firebase/
+
+########################
+# Misc
+########################
 
 app-example
 
-# generated native folders
-/ios
-/android
+########################
+# Keep package lockfiles in repo (do NOT ignore):
+# package-lock.json, yarn.lock, pnpm-lock.yaml
+########################
